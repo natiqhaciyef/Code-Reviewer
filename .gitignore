@@ -1,0 +1,15 @@
+# OS / editor
+.DS_Store
+.claude/
+
+# Dependencies
+node_modules/
+
+# Build output (rebuilt by desktop/macos/build.sh)
+desktop/macos/build/
+
+# Per-project review data written by the app
+.code-reviewer/
+
+# Unrelated files kept in this folder
+/*.png

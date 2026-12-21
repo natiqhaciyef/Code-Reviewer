@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F6EF7"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+  <!-- macOS-style rounded square with margin -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <!-- code braces -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+    <path d="M330 270 C 262 270 262 300 262 350 L 262 450 C 262 490 240 512 205 512 C 240 512 262 534 262 574 L 262 674 C 262 724 262 754 330 754"/>
+    <path d="M694 270 C 762 270 762 300 762 350 L 762 450 C 762 490 784 512 819 512 C 784 512 762 534 762 574 L 762 674 C 762 724 762 754 694 754"/>
+  </g>
+  <!-- magnifier lens with a logic graph inside -->
+  <circle cx="490" cy="470" r="150" fill="url(#lens)" stroke="#FFFFFF" stroke-width="40"/>
+  <line x1="598" y1="578" x2="690" y2="670" stroke="#FFFFFF" stroke-width="56" stroke-linecap="round"/>
+  <g stroke="#FFFFFF" stroke-width="14" stroke-linecap="round">
+    <line x1="430" y1="420" x2="545" y2="430"/>
+    <line x1="430" y1="420" x2="480" y2="525"/>
+    <line x1="545" y1="430" x2="480" y2="525"/>
+  </g>
+  <circle cx="430" cy="420" r="30" fill="#FFFFFF"/>
+  <circle cx="545" cy="430" r="30" fill="#FFFFFF"/>
+  <circle cx="480" cy="525" r="36" fill="#F59E0B" stroke="#FFFFFF" stroke-width="10"/>
+</svg>

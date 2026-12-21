@@ -1,0 +1,20 @@
+{
+  "name": "code-reviewer",
+  "version": "0.1.0",
+  "description": "Generic, platform-independent code review app: diffs with 'why' notes, logic graph with change highlighting, AI reviewer + QA skills, auto/manual checks, typed comments that drive rewrites, and 'explain why this code exists'.",
+  "type": "module",
+  "bin": {
+    "code-reviewer": "bin/code-reviewer.js"
+  },
+  "scripts": {
+    "start": "node bin/code-reviewer.js serve",
+    "check": "node bin/code-reviewer.js check"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "*"
+  },
+  "license": "MIT"
+}

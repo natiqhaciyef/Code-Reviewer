@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Reviewer</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#4F6EF7">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" title="Select code anywhere and press ⌃⌘S (Ctrl+Alt+S on Windows/Linux) to analyze it"><img src="/icon.svg" class="logo-img" alt=""> Code Reviewer <span class="kbd">⌃⌘S</span></div>
+    <div class="project-picker">
+      <select id="projectSelect" title="Open project"></select>
+      <button id="openProjectBtn" class="ghost" title="Open another repository">Open…</button>
+    </div>
+    <span id="branchBadge" class="badge"></span>
+    <nav class="tabs" id="tabs">
+      <button data-view="changes" class="active">Changes</button>
+      <button data-view="graph">Logic graph</button>
+      <button data-view="explore">Explore &amp; explain</button>
+      <button data-view="reviews">Reviews</button>
+      <button data-view="comments">Comments <span id="openCommentsCount" class="count"></span></button>
+      <button data-view="settings">Settings</button>
+    </nav>
+    <div class="spacer"></div>
+    <label class="toggle" title="Auto-check: run the checks configured in Settings on every new commit and working-tree change">
+      <input type="checkbox" id="autoCheckToggle"><span>Auto-check</span>
+    </label>
+    <span id="aiBadge" class="badge" title="AI provider"></span>
+    <button id="jobsBtn" class="ghost jobs-btn" title="Background jobs"><span id="jobsSpinner" class="spinner hidden"></span> Jobs <span id="jobsCount" class="count"></span></button>
+  </header>
+
+  <main id="views">
+    <section id="view-changes" class="view active">
+      <aside class="sidebar">
+        <div class="side-section">
+          <div class="side-title">Target</div>
+          <div class="compare-row">
+            <input id="compareInput" placeholder="base..head  (e.g. main..HEAD)">
+            <button id="compareBtn" class="ghost small">Compare</button>
+          </div>
+          <div id="targetList" class="list"></div>
+          <button id="moreCommitsBtn" class="ghost small full">Load more commits</button>
+        </div>
+      </aside>
+      <aside class="sidebar files-sidebar">
+        <div class="side-title">Changed files <span id="fileCount" class="muted"></span></div>
+        <div id="fileList" class="list"></div>
+      </aside>
+      <div class="content" id="changesContent"></div>
+    </section>
+
+    <section id="view-graph" class="view">
+      <div class="graph-toolbar">
+        <div class="seg" id="graphLevel">
+          <button data-level="modules">Modules</button>
+          <button data-level="files" class="active">Files</button>
+          <button data-level="symbols">Functions &amp; classes</button>
+        </div>
+        <div class="seg" id="graphScope">
+          <button data-scope="changed" class="active">Changed + neighbours</button>
+          <button data-scope="all">Whole project</button>
+        </div>
+        <label class="inline">Folder depth <input type="number" id="moduleDepth" min="1" max="6" value="2"></label>
+        <input id="graphSearch" placeholder="Find node…">
+        <span id="graphInfo" class="muted"></span>
+        <div class="spacer"></div>
+        <div class="legend">
+          <span><i class="dot added"></i>added</span><span><i class="dot modified"></i>modified</span><span><i class="dot deleted"></i>deleted</span><span><i class="dot renamed"></i>renamed</span><span><i class="dot plain"></i>unchanged</span>
+        </div>
+      </div>
+      <div class="graph-wrap">
+        <svg id="graphSvg"></svg>
+        <aside id="graphPanel" class="graph-panel hidden"></aside>
+      </div>
+    </section>
+
+    <section id="view-explore" class="view">
+      <aside class="sidebar wide">
+        <div class="side-section">
+          <div class="side-title">Search code</div>
+          <div class="compare-row">
+            <input id="searchInput" placeholder="Text or regex…">
+            <label class="inline small"><input type="checkbox" id="searchRegex"> regex</label>
+          </div>
+          <div id="searchResults" class="list results"></div>
+        </div>
+        <div class="side-section grow">
+          <div class="side-title">Files</div>
+          <input id="fileFilter" placeholder="Filter files…">
+          <div id="exploreFiles" class="list"></div>
+        </div>
+      </aside>
+      <div class="content code-content">
+        <div id="codeHeader" class="code-header muted">Pick a file, or search. Select lines (click / shift-click the line numbers, or select text) and ask why the code exists.</div>
+        <div id="codeView" class="code-view"></div>
+      </div>
+      <aside class="explain-panel" id="explainPanel">
+        <div class="side-title">Explanation</div>
+        <div id="explainCurrent" class="md muted">Select lines in a file and press <b>Explain why</b>.</div>
+        <div class="side-title">History</div>
+        <div id="explainHistory" class="list"></div>
+      </aside>
+    </section>
+
+    <section id="view-reviews" class="view">
+      <aside class="sidebar wide"><div class="side-title">Review runs</div><div id="reviewList" class="list"></div></aside>
+      <div class="content" id="reviewDetail"><p class="muted">Run a review from the Changes tab, or turn on Auto-check.</p></div>
+    </section>
+
+    <section id="view-comments" class="view">
+      <div class="content full">
+        <div class="filters">
+          <select id="cfStatus"><option value="active">Open / in progress / proposed</option><option value="">All statuses</option><option value="resolved">Resolved</option><option value="applied">Applied</option></select>
+          <select id="cfType"><option value="">All types</option></select>
+          <input id="cfText" placeholder="Filter by file or text…">
+        </div>
+        <div id="commentList"></div>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="content full" id="settingsContent"></div>
+    </section>
+  </main>
+
+  <div id="jobsPanel" class="jobs-panel hidden"></div>
+  <div id="toasts" class="toasts"></div>
+  <div id="popover" class="popover hidden"></div>
+  <div id="modal" class="modal hidden"><div class="modal-box" id="modalBox"></div></div>
+
+  <script src="/md.js"></script>
+  <script src="/graph.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
